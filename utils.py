@@ -19,13 +19,13 @@ IRIS_PATH = DATA_DIR / "iris.csv"
 # 2. FONCTIONS GENERALES
 # ==========================================
 
-def supprimer_doublons(df):
+def supprimer_doublons(df: pd.DataFrame) -> pd.DataFrame:
     """Supprime les lignes en double."""
 
     return df.drop_duplicates().copy()
 
 
-def verifier_qualite(df):
+def verifier_qualite(df: pd.DataFrame) -> pd.DataFrame:
     """Retourne un résumé de la qualité des données."""
 
     rapport = pd.DataFrame({
@@ -39,7 +39,7 @@ def verifier_qualite(df):
     return rapport
 
 
-def gerer_valeurs_manquantes(df, colonnes=None, methode="drop"):
+def gerer_valeurs_manquantes(df: pd.DataFrame, colonnes=None, methode="drop") -> pd.DataFrame:
     """Gère les valeurs manquantes selon une méthode choisie."""
 
     resultat = df.copy()
@@ -81,7 +81,7 @@ def gerer_valeurs_manquantes(df, colonnes=None, methode="drop"):
     return resultat
 
 
-def detecter_valeurs_invalides(df, colonnes, seuil=0):
+def detecter_valeurs_invalides(df: pd.DataFrame, colonnes, seuil=0):
     """Détecte les valeurs inférieures ou égales à un seuil."""
 
     masque = pd.Series(False, index=df.index)
@@ -96,7 +96,7 @@ def detecter_valeurs_invalides(df, colonnes, seuil=0):
     return masque
 
 
-def supprimer_valeurs_invalides(df, colonnes, seuil=0):
+def supprimer_valeurs_invalides(df: pd.DataFrame, colonnes, seuil=0) -> pd.DataFrame:
     """Supprime les lignes contenant des valeurs invalides."""
 
     resultat = df.copy()
@@ -112,7 +112,7 @@ def supprimer_valeurs_invalides(df, colonnes, seuil=0):
     return resultat
 
 
-def filtrer_donnees(df, filtres=None, intervalles=None):
+def filtrer_donnees(df: pd.DataFrame, filtres=None, intervalles=None):
     """Filtre les données selon des catégories ou des intervalles."""
 
     resultat = df.copy()
@@ -154,7 +154,7 @@ def filtrer_donnees(df, filtres=None, intervalles=None):
     return resultat
 
 
-def detecter_valeurs_aberrantes(df, colonne):
+def detecter_valeurs_aberrantes(df: pd.DataFrame, colonne):
     """Détecte les valeurs aberrantes avec la méthode IQR."""
 
     if colonne not in df.columns:
@@ -179,7 +179,7 @@ def detecter_valeurs_aberrantes(df, colonne):
     return df.loc[masque].copy()
 
 
-def calculer_statistiques_groupees(df, colonnes, variable, methode="mean"):
+def calculer_statistiques_groupees(df: pd.DataFrame, colonnes, variable, methode="mean"):
     """Calcule une statistique selon un ou plusieurs groupes."""
 
     resultat = df.groupby(
@@ -321,3 +321,16 @@ class DatasetExplorer:
         self.nettoyer_doublons()
 
         return self.df
+
+    # ==========================================
+    # 4. ANALYSE STATISTIQUES
+    # ==========================================
+    #Analyse corrélation
+    def calcul_correlation(df: pd.DataFrame) -> pd.DataFrame:
+        return df.corr(numeric_only=True)
+
+
+    # ==========================================
+    # 5. VISUALISATIONS
+    # ==========================================
+    
