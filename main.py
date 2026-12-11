@@ -1,28 +1,34 @@
 from utils import DatasetExplorer
 
-# Créer l'objet
-explorer = DatasetExplorer()
 
-# Charger les données
-df = explorer.charger_donnees()
+def main():
 
-# Informations générales
-explorer.informations()
+    # Créer l'objet
+    explorer = DatasetExplorer()
 
-# Statistiques descriptives
-print(explorer.statistiques())
+    # Charger les données
+    df = explorer.charger_donnees()
 
-# Valeurs manquantes
-print(explorer.verifier_valeurs_manquantes())
+    # Informations générales
+    explorer.informations()
 
-# Nettoyage
-df_clean = explorer.preparer_donnees()
+    # Statistiques descriptives
+    print(explorer.statistiques())
 
-# Regroupement par qualité de taille
-resultat = explorer.grouper_donnees(
-    colonnes="cut",
-    variable="price",
-    methode="mean"
-)
+    # Valeurs manquantes
+    print(explorer.gerer_valeurs_manquantes())
 
-print(resultat)
+    # Nettoyage
+    df_clean = explorer.preparer_donnees()
+
+    # Regroupement par qualité de taille
+    resultat = explorer.grouper(
+        colonnes="cut",
+        variable="price",
+        methode="mean"
+    )
+
+    print(resultat)
+
+if __name__=="__main__":
+    main()

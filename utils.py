@@ -3,7 +3,6 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-
 # ==========================================
 # 1. CONFIGURATION
 # ==========================================
@@ -11,8 +10,9 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "datas"
 
-DATA_PATH = DATA_DIR / "diamonds.csv"
+DIAMONDS_PATH = DATA_DIR / "diamonds.csv"
 TBI_PATH = DATA_DIR / "tbi_age.csv"
+IRIS_PATH = DATA_DIR / "iris.csv"
 
 
 # ==========================================
@@ -196,7 +196,7 @@ def calculer_statistiques_groupees(df, colonnes, variable, methode="mean"):
 
 class DatasetExplorer:
 
-    def __init__(self, chemin=DATA_PATH):
+    def __init__(self, chemin=DATA_DIR):
 
         self.chemin = Path(chemin)
         self.df = None
